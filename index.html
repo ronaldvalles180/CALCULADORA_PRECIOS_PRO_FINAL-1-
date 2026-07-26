@@ -1,15 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <script type='text/javascript' nonce='da/eKfZfM4bCeR6hM+SrwA==' src='https://contribution.usercontent.google.com/PjhZ34-AFPYZ0eKAoXldze7WczD2BrEeYHnG-Fn028YPWzRcaCVWQp_0N5RGdoZhL5_4dbi4BHK3fpbqbjvsAq6edPryw-TkDGsO1wkGsZsRjzgzyo9a9wVAF2aF4TaGS3KYFhNo-V1HZE9_QW5wFWoaEkBzB4A4WA25DNeQCzpO0rdNM11w7dFFALFyNfTbNIAu52cSzV0njkZhnGetWOULf0h3NYrfOL6E5bhx-qAaPepu-yMbjbb7L8-R6dfTOrpowAMzJbX17sNMURZXAn6vrZrKRB0RqVvePZ1vzauRg_KstTXEZlHDJF7TY5KTICg600viJoltp3y7eq4t7L4zbXqejQP9OlfNgsdGWaULVY0ZM_A49bq_E_ZGNzkWD3mmMKbOJXAq3PKV5EiHTxBjBQYwRPYlDtmOupA2C-2RTMkndYLzwDWkJ5RZahMD0DVbS_zD-A2ngghZjPC0XOvZK_f0tfWuSNEhtUnC_PdHVVOpsA-shM0rMYetol7uBtTpyI8DUqNOPBMIJfSPKEtWGW7ekAob9TZC-anEeH6ML90BPAU8mDLWetoGMDUGMxGtzRSfRgcd-JfQMVm2SYw-32r3_iCa4obN28m7kp4N1U2AwFrMlj2CUGPtf_gyPL3eYZ2CWC193-Own8mq5Aq7FsoUWjL9rzRVS9myrw4vxIrfCKI_Bm7TpAEiBGpQqoC19jf-R9r1Ktq2638tX5xkHxLXCgp0TLJKrOViNeSZfjUOzBqc'></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Calculadora Maestra de Precios & Fiscalidad (2026) - AR Studio</title>
+    <!-- TÍTULO DE LA PESTAÑA ACTUALIZADO -->
+    <title>Calculadora de Envios de China a Venezuela</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-    <!-- Librería para capturar la pantalla como imagen -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         /* MODO NOCHE (DARK MODE - POR DEFECTO) */
@@ -363,24 +361,6 @@
             box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
         }
 
-        .btn-action-bar {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .btn-secondary {
-            background: var(--surface-input);
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-        }
-
-        .btn-excel {
-            background: linear-gradient(135deg, var(--accent-green) 0%, #047857 100%);
-            color: white;
-        }
-
         /* MODAL STYLING */
         .modal-backdrop {
             display: none;
@@ -490,22 +470,15 @@
         @media (max-width: 380px) {
             .grid-2, .grid-3 { grid-template-columns: 1fr; }
         }
-
-        @media print {
-            body { background: white; color: black; }
-            .header-bar, .wizard-steps-container, .nav-buttons-container, .btn-action-bar, .btn, .modal-backdrop { display: none !important; }
-            .panel-card { border: 1px solid #ccc; box-shadow: none; background: white; color: black; }
-            .wizard-step { display: block !important; }
-        }
     </style>
 </head>
 <body>
 
     <!-- BRAND HEADER & MODE TOGGLE -->
     <div class="header-bar">
+        <!-- TÍTULO VISIBLE ACTUALIZADO -->
         <div class="brand-title">
-            <span>⚡ CALCULADORA DE PRECIOS</span>
-            <span class="tag-badge">2026</span>
+            <span>⚡ CALCULADORA DE ENVÍOS DE CHINA A VENEZUELA</span>
         </div>
         <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
             <span id="themeIcon">🌙</span> <span id="themeText">Noche</span>
@@ -563,19 +536,42 @@
                 </div>
             </div>
 
-            <!-- PASO 2: FLETE MARÍTIMO POR VOLUMEN -->
+            <!-- PASO 2: FLETE MARÍTIMO POR VOLUMEN Y DIMENSIONES -->
             <div class="wizard-step" id="step-2">
                 <div class="section-header">
-                    🚢 Paso 2: Flete Marítimo (ft³)
+                    🚢 Paso 2: Flete Marítimo (Dimensiones y Peso)
                 </div>
+                
                 <div class="grid-2">
                     <div class="form-group">
-                        <label>Volumen (ft³):</label>
-                        <input type="text" id="cubicFeet" value="5.0" inputmode="decimal" class="num-input">
+                        <label>Largo (pulgadas):</label>
+                        <input type="text" id="dimL" value="12" inputmode="decimal" class="num-input">
                     </div>
                     <div class="form-group">
-                        <label>Tarifa x ft³ ($):</label>
-                        <input type="text" id="ratePerCubicFoot" value="18.00" inputmode="decimal" class="num-input">
+                        <label>Ancho (pulgadas):</label>
+                        <input type="text" id="dimW" value="12" inputmode="decimal" class="num-input">
+                    </div>
+                </div>
+                
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Alto (pulgadas):</label>
+                        <input type="text" id="dimH" value="12" inputmode="decimal" class="num-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Peso Físico Real (lbs):</label>
+                        <input type="text" id="dimLb" value="10" inputmode="decimal" class="num-input">
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; background: var(--surface-input); border: 1px dashed var(--border-color); border-radius: 8px; padding: 12px; margin-top: 4px; margin-bottom: 12px;">
+                    <div>
+                        <div style="font-size: 0.65rem; color: var(--text-secondary); font-weight: 700; text-transform: uppercase;">Volumen Calculado</div>
+                        <div style="font-size: 1.25rem; font-weight: 800; color: var(--accent-blue);" id="lblCalcCubicFeet">1.00 ft³</div>
+                    </div>
+                    <div style="width: 45%;">
+                        <label style="margin-bottom: 2px;">Tarifa x ft³ ($):</label>
+                        <input type="text" id="ratePerCubicFoot" value="18.00" inputmode="decimal" class="num-input" style="padding: 6px 10px;">
                     </div>
                 </div>
 
@@ -739,13 +735,7 @@
                     </div>
                 </div>
 
-                <div class="btn-action-bar">
-                    <!-- BOTÓN MODIFICADO PARA GUARDAR IMAGEN -->
-                    <button class="btn btn-secondary" onclick="saveAsImage()">📸 Guardar Imagen</button>
-                    <button class="btn btn-excel" onclick="exportCSV()">📊 Excel</button>
-                </div>
             </div>
-
         </div>
     </div>
 
@@ -905,7 +895,15 @@
             const domesticFreight = getVal('domesticFreight');
             const miscCost = getVal('miscCost');
             
-            const cubicFeet = getVal('cubicFeet');
+            // CÁLCULO DINÁMICO DE VOLUMEN
+            const dimL = getVal('dimL');
+            const dimW = getVal('dimW');
+            const dimH = getVal('dimH');
+            const dimLb = getVal('dimLb'); 
+            
+            const cubicFeet = (dimL * dimW * dimH) / 1728;
+            document.getElementById('lblCalcCubicFeet').innerText = `${cubicFeet.toFixed(2)} ft³`;
+
             const rateCubicFoot = getVal('ratePerCubicFoot');
             const maritimeFreight = cubicFeet * rateCubicFoot;
 
@@ -925,7 +923,7 @@
             const taxPatente = getVal('taxPatente') / 100;
             const taxISLR = getVal('taxISLR') / 100;
 
-            // Sincronizar el toggle visualmente si se cambió desde el select (Paso 4)
+            // Sincronizar el toggle visualmente
             const toggle = document.getElementById('taxModeToggle');
             if (taxModeIVA === 'plus') {
                 toggle.checked = true;
@@ -1005,54 +1003,14 @@
             document.getElementById('lblUnitLanded').innerText = `$ ${totalUnitLandedCost.toFixed(2)}`;
             document.getElementById('lblUnitLandedSub').innerText = `Landed Puro: $${baseUnitLandedCost.toFixed(2)} | Ops: $${(adsUnitCost + packUnitCost).toFixed(2)}`;
             
-            document.getElementById('lblRetailPrice').innerText = `$ ${retailPrice.toFixed(2)}`;
-            document.getElementById('lblWholesalePrice').innerText = `$ ${wholesalePrice.toFixed(2)}`;
+            document.getElementById('lblRetailPrice').innerText = `$ ${retailBreakdown.totalFactura.toFixed(2)}`;
+            document.getElementById('lblWholesalePrice').innerText = `$ ${wholesaleBreakdown.totalFactura.toFixed(2)}`;
             
             document.getElementById('lblTotalProfit').innerText = `$ ${totalRetailNetProfit.toFixed(2)}`;
             document.getElementById('lblRetailNetUnit').innerText = `Neta: $${retailBreakdown.netUnitProfitDivisas.toFixed(2)}/un`;
 
             document.getElementById('lblWholesaleProfit').innerText = `$ ${totalWholesaleNetProfit.toFixed(2)}`;
             document.getElementById('lblWholesaleNetUnit').innerText = `Neta: $${wholesaleBreakdown.netUnitProfitDivisas.toFixed(2)}/un`;
-        }
-
-        // FUNCIÓN PARA GUARDAR LA IMAGEN
-        function saveAsImage() {
-            const target = document.getElementById('main-panel'); // Captura todo el cuadro principal
-            const btnBar = document.querySelector('.btn-action-bar');
-            const editBtn = document.getElementById('btn-edit-fast');
-            const desgloseBtns = document.querySelectorAll('.btn-desglose');
-            
-            // Ocultamos botones dinámicos momentáneamente para que la imagen quede profesional
-            btnBar.style.display = 'none';
-            if (editBtn) editBtn.style.display = 'none';
-            desgloseBtns.forEach(btn => btn.style.display = 'none');
-
-            // Generar el canvas con la librería
-            html2canvas(target, {
-                backgroundColor: 'transparent', 
-                scale: 2 // Escala para alta definición
-            }).then(canvas => {
-                // Restauramos los botones a la interfaz
-                btnBar.style.display = 'grid';
-                if (editBtn) editBtn.style.display = 'inline-block';
-                desgloseBtns.forEach(btn => btn.style.display = 'inline-flex');
-
-                // Crear enlace de descarga y ejecutar clic
-                const link = document.createElement('a');
-                let fileName = globalCalc.productName ? globalCalc.productName.replace(/\s+/g, '_') : 'Lote';
-                link.download = `Costeo_Final_${fileName}.png`;
-                link.href = canvas.toDataURL('image/png');
-                link.click();
-            }).catch(err => {
-                console.error("Error al capturar la imagen:", err);
-                
-                // Si falla, siempre devolvemos la visibilidad de los botones
-                btnBar.style.display = 'grid';
-                if (editBtn) editBtn.style.display = 'inline-block';
-                desgloseBtns.forEach(btn => btn.style.display = 'inline-flex');
-                
-                alert("Hubo un error al intentar guardar la imagen.");
-            });
         }
 
         function openModal(type) {
@@ -1070,8 +1028,8 @@
 
             modalTableBody.innerHTML = `
                 <tr>
-                    <td><b>Precio Publicado / Etiqueta</b></td>
-                    <td style="color: var(--accent-blue); font-size: 0.95rem;">$ ${data.pvp.toFixed(2)}</td>
+                    <td><b>Total a Cobrar (Etiqueta/PVP)</b></td>
+                    <td style="color: var(--accent-blue); font-size: 0.95rem;">$ ${data.totalFactura.toFixed(2)}</td>
                 </tr>
                 <tr>
                     <td>Base Imponible (Sin IVA)</td>
@@ -1123,7 +1081,7 @@
                         * Base Imponible: $${data.baseImponible.toFixed(2)}<br>
                         * IVA (${taxIVAPct}%): $${data.ivaVal.toFixed(2)}<br>
                         ---------------------------<br>
-                        * TOTAL A COBRAR: $${data.pvp.toFixed(2)}
+                        * TOTAL A COBRAR: $${data.totalFactura.toFixed(2)}
                     </div>
                 `;
             } else {
@@ -1144,27 +1102,6 @@
 
         function closeModal() {
             document.getElementById('detailModal').style.display = 'none';
-        }
-
-        function exportCSV() {
-            const rows = [
-                ["Producto", globalCalc.productName],
-                ["Cantidad Lote", globalCalc.qty],
-                ["Costo Landed Unitario Real", globalCalc.totalUnitLandedCost.toFixed(2)],
-                ["PVP Detal Sugerido", globalCalc.retailBreakdown.pvp.toFixed(2)],
-                ["Utilidad Neta Detal (Divisas)", globalCalc.retailBreakdown.netUnitProfitDivisas.toFixed(2)],
-                ["PVP Mayor Sugerido", globalCalc.wholesaleBreakdown.pvp.toFixed(2)],
-                ["Utilidad Neta Mayor (Divisas)", globalCalc.wholesaleBreakdown.netUnitProfitDivisas.toFixed(2)]
-            ];
-
-            let csvContent = "data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n");
-            const encodedUri = encodeURI(csvContent);
-            const link = document.createElement("a");
-            link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `Reporte_Precios_${globalCalc.productName}.csv`);
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
         }
 
         window.onclick = function(event) {
