@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <script type='text/javascript' nonce='da/eKfZfM4bCeR6hM+SrwA==' src='https://contribution.usercontent.google.com/PjhZ34-AFPYZ0eKAoXldze7WczD2BrEeYHnG-Fn028YPWzRcaCVWQp_0N5RGdoZhL5_4dbi4BHK3fpbqbjvsAq6edPryw-TkDGsO1wkGsZsRjzgzyo9a9wVAF2aF4TaGS3KYFhNo-V1HZE9_QW5wFWoaEkBzB4A4WA25DNeQCzpO0rdNM11w7dFFALFyNfTbNIAu52cSzV0njkZhnGetWOULf0h3NYrfOL6E5bhx-qAaPepu-yMbjbb7L8-R6dfTOrpowAMzJbX17sNMURZXAn6vrZrKRB0RqVvePZ1vzauRg_KstTXEZlHDJF7TY5KTICg600viJoltp3y7eq4t7L4zbXqejQP9OlfNgsdGWaULVY0ZM_A49bq_E_ZGNzkWD3mmMKbOJXAq3PKV5EiHTxBjBQYwRPYlDtmOupA2C-2RTMkndYLzwDWkJ5RZahMD0DVbS_zD-A2ngghZjPC0XOvZK_f0tfWuSNEhtUnC_PdHVVOpsA-shM0rMYetol7uBtTpyI8DUqNOPBMIJfSPKEtWGW7ekAob9TZC-anEeH6ML90BPAU8mDLWetoGMDUGMxGtzRSfRgcd-JfQMVm2SYw-32r3_iCa4obN28m7kp4N1U2AwFrMlj2CUGPtf_gyPL3eYZ2CWC193-Own8mq5Aq7FsoUWjL9rzRVS9myrw4vxIrfCKI_Bm7TpAEiBGpQqoC19jf-R9r1Ktq2638tX5xkHxLXCgp0TLJKrOViNeSZfjUOzBqc'></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Calculadora Maestra de Precios & Fiscalidad (2026) - AR Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <!-- Librería para capturar la pantalla como imagen -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <style>
+        /* MODO NOCHE (DARK MODE - POR DEFECTO) */
+        :root {
+            --bg-main: #0b0f19;
+            --surface-card: #151c2c;
+            --surface-input: #1e293b;
+            --border-color: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-cyan: #06b6d4;
+            --accent-red: #ef4444;
+            --modal-bg: #151c2c;
+            --kpi-bg: linear-gradient(135deg, rgba(30,41,59,0.6) 0%, rgba(15,23,42,0.8) 100%);
+        }
+
+        /* MODO DÍA (LIGHT MODE) */
+        [data-theme="light"] {
+            --bg-main: #f1f5f9;
+            --surface-card: #ffffff;
+            --surface-input: #f8fafc;
+            --border-color: #cbd5e1;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --accent-blue: #2563eb;
+            --accent-purple: #7c3aed;
+            --accent-green: #059669;
+            --accent-orange: #d97706;
+            --accent-cyan: #0891b2;
+            --accent-red: #dc2626;
+            --modal-bg: #ffffff;
+            --kpi-bg: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            padding: 12px 10px;
+            min-height: 100vh;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* HEADER & APP BRANDING */
+        .header-bar {
+            max-width: 800px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .brand-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .tag-badge {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .theme-toggle-btn {
+            background: var(--surface-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            white-space: nowrap;
+        }
+
+        /* WIZARD STEP INDICATOR BAR */
+        .wizard-steps-container {
+            max-width: 800px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 4px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px 12px;
+        }
+
+        .step-pill {
+            flex: 1;
+            text-align: center;
+            padding: 6px 4px;
+            border-radius: 8px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            background: var(--surface-input);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .step-pill.active {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            border-color: rgba(59, 130, 246, 0.4);
+        }
+
+        .step-pill.completed {
+            color: var(--accent-green);
+        }
+
+        /* LAYOUT MAIN CONTAINER */
+        .app-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .panel-card {
+            background: var(--surface-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            margin-bottom: 12px;
+        }
+
+        /* ANIMACIÓN DE CAMBIO DE PASOS */
+        .wizard-step {
+            display: none;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .wizard-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* FORM CONTROLS */
+        .form-group { margin-bottom: 10px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+        label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            line-height: 1.2;
+        }
+
+        input, select {
+            width: 100%;
+            background: var(--surface-input);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 10px;
+            color: var(--text-primary);
+            font-size: 16px !important; /* Previene auto-zoom forzado en Safari/iOS */
+            font-weight: 600;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        .select-toggle {
+            background: var(--surface-input);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        /* SWITCH TOGGLE */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--border-color);
+            transition: .3s; border-radius: 22px;
+        }
+        .slider:before {
+            position: absolute; content: "";
+            height: 16px; width: 16px; left: 3px; bottom: 3px;
+            background-color: white; transition: .3s; border-radius: 50%;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        input:checked + .slider { background-color: var(--accent-blue); }
+        input:checked + .slider:before { transform: translateX(22px); }
+        .mode-label { font-size: 0.7rem; font-weight: 700; color: var(--text-secondary); transition: color 0.3s; }
+        .mode-active { color: var(--text-primary); }
+
+        /* BOTONES DE NAVEGACIÓN PASO A PASO */
+        .nav-buttons-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-nav {
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-prev {
+            background: var(--surface-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+            margin-left: auto;
+        }
+
+        /* RESULT CARDS & KPI DASHBOARD */
+        .kpi-card {
+            background: var(--kpi-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .kpi-title {
+            font-size: 0.68rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+        }
+
+        .kpi-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+            line-height: 1.2;
+        }
+
+        .kpi-sub {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            margin-top: 3px;
+            line-height: 1.25;
+        }
+
+        .kpi-orange { border-left: 3px solid var(--accent-orange); }
+        .kpi-orange .kpi-value { color: var(--accent-orange); }
+
+        .kpi-purple { border-left: 3px solid var(--accent-purple); }
+        .kpi-purple .kpi-value { color: var(--accent-purple); }
+
+        .kpi-green { border-left: 3px solid var(--accent-green); }
+        .kpi-green .kpi-value { color: var(--accent-green); }
+
+        .kpi-blue { border-left: 3px solid var(--accent-cyan); }
+        .kpi-blue .kpi-value { color: var(--accent-cyan); }
+
+        /* BUTTONS GENERALES */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, var(--accent-blue) 0%, #1d4ed8 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-action-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .btn-secondary {
+            background: var(--surface-input);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-excel {
+            background: linear-gradient(135deg, var(--accent-green) 0%, #047857 100%);
+            color: white;
+        }
+
+        /* MODAL STYLING */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(6px);
+            z-index: 999;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+        }
+
+        .modal-box {
+            background: var(--modal-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 580px;
+            padding: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            max-height: 88vh;
+            overflow-y: auto;
+            color: var(--text-primary);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .close-btn {
+            background: var(--surface-input);
+            border: none;
+            color: var(--text-secondary);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .detail-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-top: 6px;
+        }
+
+        .detail-table th, .detail-table td {
+            padding: 7px 8px;
+            border-bottom: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        .detail-table th {
+            color: var(--text-secondary);
+            font-weight: 700;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .detail-table td:last-child {
+            text-align: right;
+            font-weight: 700;
+        }
+
+        .invoice-card {
+            background: var(--surface-input);
+            border: 1px dashed var(--border-color);
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.78rem;
+        }
+
+        .receipt-code {
+            font-family: 'Courier New', Courier, monospace;
+            background: var(--bg-main);
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 6px;
+            color: var(--accent-purple);
+            line-height: 1.5;
+            font-size: 0.75rem;
+            word-break: break-all;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 10px 8px; }
+            .panel-card { padding: 14px; border-radius: 14px; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr 1fr; gap: 8px; }
+            .brand-title { font-size: 0.88rem; }
+            .kpi-value { font-size: 1.25rem; }
+            .kpi-card { padding: 10px 12px; }
+            .btn { padding: 10px; font-size: 0.78rem; }
+            .step-pill { font-size: 0.62rem; padding: 5px 2px; }
+        }
+
+        @media (max-width: 380px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            body { background: white; color: black; }
+            .header-bar, .wizard-steps-container, .nav-buttons-container, .btn-action-bar, .btn, .modal-backdrop { display: none !important; }
+            .panel-card { border: 1px solid #ccc; box-shadow: none; background: white; color: black; }
+            .wizard-step { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- BRAND HEADER & MODE TOGGLE -->
+    <div class="header-bar">
+        <div class="brand-title">
+            <span>⚡ CALCULADORA DE PRECIOS</span>
+            <span class="tag-badge">2026</span>
+        </div>
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()">
+            <span id="themeIcon">🌙</span> <span id="themeText">Noche</span>
+        </button>
+    </div>
+
+    <!-- WIZARD STEP INDICATOR BAR -->
+    <div class="wizard-steps-container">
+        <button class="step-pill active" id="pill-1" onclick="goToStep(1)">1. Lote</button>
+        <button class="step-pill" id="pill-2" onclick="goToStep(2)">2. Flete</button>
+        <button class="step-pill" id="pill-3" onclick="goToStep(3)">3. Gastos</button>
+        <button class="step-pill" id="pill-4" onclick="goToStep(4)">4. Impuestos</button>
+        <button class="step-pill" id="pill-5" onclick="goToStep(5)">5. Resultados</button>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="app-container">
+        <div class="panel-card" id="main-panel">
+
+            <!-- PASO 1: CONFIGURACIÓN DEL LOTE E IMPORTACIÓN -->
+            <div class="wizard-step active" id="step-1">
+                <div class="section-header">
+                    📦 Paso 1: Configuración del Lote e Importación
+                </div>
+                
+                <div class="form-group">
+                    <label>Nombre del Producto / Lote:</label>
+                    <input type="text" id="productName" value="Lote Electrónica" class="num-input">
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Cantidad (Unid):</label>
+                        <input type="text" id="qty" value="100" inputmode="numeric" pattern="[0-9]*" class="num-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Costo Fábrica ($):</label>
+                        <input type="text" id="unitCost" value="5.00" inputmode="decimal" class="num-input">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Flete China ($):</label>
+                        <input type="text" id="domesticFreight" value="15.00" inputmode="decimal" class="num-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Seguro/Otros ($):</label>
+                        <input type="text" id="miscCost" value="10.00" inputmode="decimal" class="num-input">
+                    </div>
+                </div>
+
+                <div class="nav-buttons-container">
+                    <button class="btn-nav btn-next" onclick="nextStep(1)">Siguiente: Flete ➔</button>
+                </div>
+            </div>
+
+            <!-- PASO 2: FLETE MARÍTIMO POR VOLUMEN -->
+            <div class="wizard-step" id="step-2">
+                <div class="section-header">
+                    🚢 Paso 2: Flete Marítimo (ft³)
+                </div>
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Volumen (ft³):</label>
+                        <input type="text" id="cubicFeet" value="5.0" inputmode="decimal" class="num-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Tarifa x ft³ ($):</label>
+                        <input type="text" id="ratePerCubicFoot" value="18.00" inputmode="decimal" class="num-input">
+                    </div>
+                </div>
+
+                <div class="nav-buttons-container">
+                    <button class="btn-nav btn-prev" onclick="prevStep(2)">⬅️ Atrás</button>
+                    <button class="btn-nav btn-next" onclick="nextStep(2)">Siguiente: Gastos ➔</button>
+                </div>
+            </div>
+
+            <!-- PASO 3: COMERCIALIZACIÓN Y GASTOS POR UNIDAD -->
+            <div class="wizard-step" id="step-3">
+                <div class="section-header">
+                    📢 Paso 3: Gastos por Unidad
+                </div>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label>Publicidad ($):</label>
+                        <input type="text" id="adsUnitCost" value="2.00" inputmode="decimal" class="num-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Empaque ($):</label>
+                        <input type="text" id="packUnitCost" value="0.50" inputmode="decimal" class="num-input">
+                    </div>
+                    <div class="form-group">
+                        <label>POS/Punto (%):</label>
+                        <input type="text" id="posPct" value="1.5" inputmode="decimal" class="num-input">
+                    </div>
+                </div>
+
+                <div class="nav-buttons-container">
+                    <button class="btn-nav btn-prev" onclick="prevStep(3)">⬅️ Atrás</button>
+                    <button class="btn-nav btn-next" onclick="nextStep(3)">Siguiente: Impuestos ➔</button>
+                </div>
+            </div>
+
+            <!-- PASO 4: PARÁMETROS FISCALES -->
+            <div class="wizard-step" id="step-4">
+                <div class="section-header">
+                    🏛️ Paso 4: Parámetros Fiscales
+                </div>
+
+                <div class="form-group">
+                    <label>Tratamiento IVA:</label>
+                    <select id="taxModeIVA" class="select-toggle" onchange="calculate()">
+                        <option value="included">PVP publicado INCLUYE IVA (/1.16)</option>
+                        <option value="plus">PVP es BASE IMPONIBLE (+16% IVA)</option>
+                    </select>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Alícuota IVA (%):</label>
+                        <input type="text" id="taxIVA" value="16.0" inputmode="decimal" class="num-input">
+                    </div>
+                    <div class="form-group">
+                        <label>IGTF Divisas (%):</label>
+                        <input type="text" id="taxIGTF" value="3.0" inputmode="decimal" class="num-input">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label>Patente (%)</label>
+                        <input type="text" id="taxPatente" value="2.0" inputmode="decimal" class="num-input">
+                    </div>
+                    <div class="form-group">
+                        <label>Est. ISLR (%):</label>
+                        <input type="text" id="taxISLR" value="15.0" inputmode="decimal" class="num-input">
+                    </div>
+                </div>
+
+                <div class="nav-buttons-container">
+                    <button class="btn-nav btn-prev" onclick="prevStep(4)">⬅️ Atrás</button>
+                    <button class="btn-nav btn-next" onclick="nextStep(4)">Ver Resultados 📊</button>
+                </div>
+            </div>
+
+            <!-- PASO 5: DASHBOARD DE RESULTADOS Y EDICIÓN RÁPIDA DE MÁRGENES Y SWITCH DE IVA -->
+            <div class="wizard-step" id="step-5">
+                <div class="section-header" style="justify-content: space-between;">
+                    <span>📊 Resultados de Costeo (Landed)</span>
+                    <button class="btn-nav btn-prev" id="btn-edit-fast" style="padding: 4px 8px; font-size: 0.7rem;" onclick="goToStep(1)">✏️ Editar Datos</button>
+                </div>
+
+                <!-- EDICIÓN DINÁMICA DE MÁRGENES Y SWITCH IVA -->
+                <div style="background: var(--surface-input); border: 1px solid var(--border-color); border-radius: 12px; padding: 12px; margin-bottom: 12px;">
+                    <div class="section-header" style="margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border-color); font-size: 0.8rem;">
+                        ⚙️ Ajustes en Tiempo Real
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="form-group" style="margin: 0;">
+                            <label>Margen Detal (%):</label>
+                            <input type="text" id="retailMargin" value="100" inputmode="decimal" class="num-input">
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label>Margen Mayor (%):</label>
+                            <input type="text" id="wholesaleMargin" value="35" inputmode="decimal" class="num-input">
+                        </div>
+                    </div>
+
+                    <!-- TOGGLE SWITCH PARA TRATAMIENTO DE IVA -->
+                    <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--border-color);">
+                        <div style="font-size: 0.75rem; font-weight: 600; color: var(--text-secondary);">Tratamiento IVA:</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <span class="mode-label mode-active" id="lblIvaInc">Incluido</span>
+                            <label class="switch">
+                                <input type="checkbox" id="taxModeToggle" onchange="syncTaxMode()">
+                                <span class="slider"></span>
+                            </label>
+                            <span class="mode-label" id="lblIvaPlus">+ Base</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="kpi-title">Inversión Total del Lote</div>
+                    <div class="kpi-value" id="lblTotalLanded">$ 0.00</div>
+                    <div class="kpi-sub" id="lblCostBreakdown">Mercancía: $0.00 | Flete: $0.00</div>
+                </div>
+
+                <div class="kpi-card kpi-orange">
+                    <div class="kpi-title">Costo Landed Unitario Real</div>
+                    <div class="kpi-value" id="lblUnitLanded">$ 0.00</div>
+                    <div class="kpi-sub" id="lblUnitLandedSub">Landed Puro: $0.00 | Ads/Emp: $0.00</div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="kpi-card kpi-purple">
+                        <div class="kpi-title">PVP Detal Sugerido</div>
+                        <div class="kpi-value" id="lblRetailPrice">$ 0.00</div>
+                        <button class="btn btn-glow btn-desglose" style="margin-top: 6px;" onclick="openModal('detal')">
+                            🔍 Ver Desglose
+                        </button>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-title">PVP Mayor Sugerido</div>
+                        <div class="kpi-value" id="lblWholesalePrice">$ 0.00</div>
+                        <button class="btn btn-glow btn-desglose" style="margin-top: 6px;" onclick="openModal('mayor')">
+                            🔍 Ver Desglose
+                        </button>
+                    </div>
+                </div>
+
+                <div class="section-header" style="margin-top: 6px;">
+                    💰 Utilidad Neta Proyectada
+                </div>
+
+                <div class="grid-2">
+                    <div class="kpi-card kpi-green">
+                        <div class="kpi-title">Al Detal</div>
+                        <div class="kpi-value" id="lblTotalProfit">$ 0.00</div>
+                        <div class="kpi-sub" id="lblRetailNetUnit">Neta: $0.00/un</div>
+                    </div>
+
+                    <div class="kpi-card kpi-blue">
+                        <div class="kpi-title">Al Mayor</div>
+                        <div class="kpi-value" id="lblWholesaleProfit">$ 0.00</div>
+                        <div class="kpi-sub" id="lblWholesaleNetUnit">Neta: $0.00/un</div>
+                    </div>
+                </div>
+
+                <div class="btn-action-bar">
+                    <!-- BOTÓN MODIFICADO PARA GUARDAR IMAGEN -->
+                    <button class="btn btn-secondary" onclick="saveAsImage()">📸 Guardar Imagen</button>
+                    <button class="btn btn-excel" onclick="exportCSV()">📊 Excel</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL POPUP FOR DETAILED BREAKDOWN & RECEIPT -->
+    <div id="detailModal" class="modal-backdrop">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div style="font-weight: 800; font-size: 0.95rem;" id="modalTitle">
+                    🔍 Desglose Unitario
+                </div>
+                <button class="close-btn" onclick="closeModal()">✕</button>
+            </div>
+
+            <p style="font-size: 0.78rem; color: var(--text-secondary); margin-bottom: 8px;">
+                Estructura exacta de deducciones por unidad.
+            </p>
+
+            <table class="detail-table">
+                <thead>
+                    <tr>
+                        <th>Concepto / Deducción</th>
+                        <th>Monto ($)</th>
+                    </tr>
+                </thead>
+                <tbody id="modalTableBody">
+                    <!-- Dynamic Content -->
+                </tbody>
+            </table>
+
+            <div class="invoice-card" id="invoiceExampleBox">
+                <!-- Dynamic SENIAT Receipt Example -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        let globalCalc = {};
+
+        // NAVEGACIÓN PAGINADA (WIZARD)
+        function goToStep(stepNum) {
+            document.querySelectorAll('.wizard-step').forEach(step => step.classList.remove('active'));
+            document.querySelectorAll('.step-pill').forEach(pill => pill.classList.remove('active'));
+
+            document.getElementById(`step-${stepNum}`).classList.add('active');
+            document.getElementById(`pill-${stepNum}`).classList.add('active');
+
+            currentStep = stepNum;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep(fromStep) {
+            if (fromStep < 5) {
+                goToStep(fromStep + 1);
+            }
+        }
+
+        function prevStep(fromStep) {
+            if (fromStep > 1) {
+                goToStep(fromStep - 1);
+            }
+        }
+
+        function getVal(id) {
+            const el = document.getElementById(id);
+            if (!el) return 0;
+            let valStr = el.value.replace(/,/g, '.').trim();
+            return parseFloat(valStr) || 0;
+        }
+
+        function attachInputHandlers() {
+            const numInputs = document.querySelectorAll('.num-input');
+            numInputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    setTimeout(() => {
+                        this.select();
+                        if (this.setSelectionRange) {
+                            this.setSelectionRange(0, 9999);
+                        }
+                    }, 50);
+                });
+
+                input.addEventListener('input', function() {
+                    if (this.value.includes(',')) {
+                        let cursorPos = this.selectionStart;
+                        this.value = this.value.replace(/,/g, '.');
+                        if (this.setSelectionRange) {
+                            this.setSelectionRange(cursorPos, cursorPos);
+                        }
+                    }
+                    calculate();
+                });
+            });
+        }
+
+        function initTheme() {
+            const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme) {
+                setTheme(savedTheme);
+            } else if (systemPrefersDark) {
+                setTheme('dark');
+            } else {
+                setTheme('light');
+            }
+        }
+
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            const icon = document.getElementById('themeIcon');
+            const text = document.getElementById('themeText');
+
+            if (theme === 'dark') {
+                icon.innerText = '🌙';
+                text.innerText = 'Noche';
+            } else {
+                icon.innerText = '☀️';
+                text.innerText = 'Día';
+            }
+        }
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            setTheme(currentTheme === 'dark' ? 'light' : 'dark');
+        }
+
+        if (window.matchMedia) {
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                if (!localStorage.getItem('theme')) {
+                    setTheme(e.matches ? 'dark' : 'light');
+                }
+            });
+        }
+
+        // LÓGICA DEL SWITCH DE IVA
+        function syncTaxMode() {
+            const toggle = document.getElementById('taxModeToggle');
+            const select = document.getElementById('taxModeIVA');
+            
+            if (toggle.checked) {
+                select.value = 'plus';
+                document.getElementById('lblIvaInc').classList.remove('mode-active');
+                document.getElementById('lblIvaPlus').classList.add('mode-active');
+            } else {
+                select.value = 'included';
+                document.getElementById('lblIvaInc').classList.add('mode-active');
+                document.getElementById('lblIvaPlus').classList.remove('mode-active');
+            }
+            calculate();
+        }
+
+        function calculate() {
+            const qty = getVal('qty');
+            const unitCost = getVal('unitCost');
+            const domesticFreight = getVal('domesticFreight');
+            const miscCost = getVal('miscCost');
+            
+            const cubicFeet = getVal('cubicFeet');
+            const rateCubicFoot = getVal('ratePerCubicFoot');
+            const maritimeFreight = cubicFeet * rateCubicFoot;
+
+            const totalProductCost = qty * unitCost;
+            const totalLandedCost = totalProductCost + domesticFreight + maritimeFreight + miscCost;
+            const baseUnitLandedCost = qty > 0 ? totalLandedCost / qty : 0;
+
+            const adsUnitCost = getVal('adsUnitCost');
+            const packUnitCost = getVal('packUnitCost');
+            const posPct = getVal('posPct') / 100;
+
+            const totalUnitLandedCost = baseUnitLandedCost + adsUnitCost + packUnitCost;
+
+            const taxModeIVA = document.getElementById('taxModeIVA').value;
+            const taxIVA = getVal('taxIVA') / 100;
+            const taxIGTF = getVal('taxIGTF') / 100;
+            const taxPatente = getVal('taxPatente') / 100;
+            const taxISLR = getVal('taxISLR') / 100;
+
+            // Sincronizar el toggle visualmente si se cambió desde el select (Paso 4)
+            const toggle = document.getElementById('taxModeToggle');
+            if (taxModeIVA === 'plus') {
+                toggle.checked = true;
+                document.getElementById('lblIvaInc').classList.remove('mode-active');
+                document.getElementById('lblIvaPlus').classList.add('mode-active');
+            } else {
+                toggle.checked = false;
+                document.getElementById('lblIvaInc').classList.add('mode-active');
+                document.getElementById('lblIvaPlus').classList.remove('mode-active');
+            }
+
+            const retailMargin = getVal('retailMargin') / 100;
+            const wholesaleMargin = getVal('wholesaleMargin') / 100;
+
+            const retailPrice = totalUnitLandedCost * (1 + retailMargin);
+            const wholesalePrice = totalUnitLandedCost * (1 + wholesaleMargin);
+
+            function getUnitBreakdown(pvp) {
+                let baseImponible = pvp;
+                let ivaVal = 0;
+                let totalFactura = pvp;
+
+                if (taxModeIVA === 'included') {
+                    baseImponible = pvp / (1 + taxIVA);
+                    ivaVal = pvp - baseImponible;
+                    totalFactura = pvp;
+                } else {
+                    baseImponible = pvp;
+                    ivaVal = pvp * taxIVA;
+                    totalFactura = pvp + ivaVal;
+                }
+
+                const igtfVal = baseImponible * taxIGTF;
+                const patenteVal = baseImponible * taxPatente;
+                const posVal = baseImponible * posPct;
+
+                const grossUnitProfit = baseImponible - totalUnitLandedCost - igtfVal - patenteVal - posVal;
+                const islrVal = grossUnitProfit > 0 ? grossUnitProfit * taxISLR : 0;
+                
+                const netUnitProfitDivisas = grossUnitProfit - islrVal;
+                const netUnitProfitBs = netUnitProfitDivisas + igtfVal;
+
+                return {
+                    pvp,
+                    baseImponible,
+                    ivaVal,
+                    totalFactura,
+                    igtfVal,
+                    patenteVal,
+                    posVal,
+                    islrVal,
+                    netUnitProfitDivisas,
+                    netUnitProfitBs
+                };
+            }
+
+            const retailBreakdown = getUnitBreakdown(retailPrice);
+            const wholesaleBreakdown = getUnitBreakdown(wholesalePrice);
+
+            const totalRetailNetProfit = retailBreakdown.netUnitProfitDivisas * qty;
+            const totalWholesaleNetProfit = wholesaleBreakdown.netUnitProfitDivisas * qty;
+
+            globalCalc = {
+                productName: document.getElementById('productName').value,
+                qty,
+                baseUnitLandedCost,
+                totalUnitLandedCost,
+                adsUnitCost,
+                packUnitCost,
+                retailBreakdown,
+                wholesaleBreakdown
+            };
+
+            document.getElementById('lblTotalLanded').innerText = `$ ${totalLandedCost.toFixed(2)}`;
+            document.getElementById('lblCostBreakdown').innerText = `Mercancía: $${totalProductCost.toFixed(2)} | Flete: $${maritimeFreight.toFixed(2)}`;
+            
+            document.getElementById('lblUnitLanded').innerText = `$ ${totalUnitLandedCost.toFixed(2)}`;
+            document.getElementById('lblUnitLandedSub').innerText = `Landed Puro: $${baseUnitLandedCost.toFixed(2)} | Ops: $${(adsUnitCost + packUnitCost).toFixed(2)}`;
+            
+            document.getElementById('lblRetailPrice').innerText = `$ ${retailPrice.toFixed(2)}`;
+            document.getElementById('lblWholesalePrice').innerText = `$ ${wholesalePrice.toFixed(2)}`;
+            
+            document.getElementById('lblTotalProfit').innerText = `$ ${totalRetailNetProfit.toFixed(2)}`;
+            document.getElementById('lblRetailNetUnit').innerText = `Neta: $${retailBreakdown.netUnitProfitDivisas.toFixed(2)}/un`;
+
+            document.getElementById('lblWholesaleProfit').innerText = `$ ${totalWholesaleNetProfit.toFixed(2)}`;
+            document.getElementById('lblWholesaleNetUnit').innerText = `Neta: $${wholesaleBreakdown.netUnitProfitDivisas.toFixed(2)}/un`;
+        }
+
+        // FUNCIÓN PARA GUARDAR LA IMAGEN
+        function saveAsImage() {
+            const target = document.getElementById('main-panel'); // Captura todo el cuadro principal
+            const btnBar = document.querySelector('.btn-action-bar');
+            const editBtn = document.getElementById('btn-edit-fast');
+            const desgloseBtns = document.querySelectorAll('.btn-desglose');
+            
+            // Ocultamos botones dinámicos momentáneamente para que la imagen quede profesional
+            btnBar.style.display = 'none';
+            if (editBtn) editBtn.style.display = 'none';
+            desgloseBtns.forEach(btn => btn.style.display = 'none');
+
+            // Generar el canvas con la librería
+            html2canvas(target, {
+                backgroundColor: 'transparent', 
+                scale: 2 // Escala para alta definición
+            }).then(canvas => {
+                // Restauramos los botones a la interfaz
+                btnBar.style.display = 'grid';
+                if (editBtn) editBtn.style.display = 'inline-block';
+                desgloseBtns.forEach(btn => btn.style.display = 'inline-flex');
+
+                // Crear enlace de descarga y ejecutar clic
+                const link = document.createElement('a');
+                let fileName = globalCalc.productName ? globalCalc.productName.replace(/\s+/g, '_') : 'Lote';
+                link.download = `Costeo_Final_${fileName}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }).catch(err => {
+                console.error("Error al capturar la imagen:", err);
+                
+                // Si falla, siempre devolvemos la visibilidad de los botones
+                btnBar.style.display = 'grid';
+                if (editBtn) editBtn.style.display = 'inline-block';
+                desgloseBtns.forEach(btn => btn.style.display = 'inline-flex');
+                
+                alert("Hubo un error al intentar guardar la imagen.");
+            });
+        }
+
+        function openModal(type) {
+            const modal = document.getElementById('detailModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalTableBody = document.getElementById('modalTableBody');
+            const invoiceExampleBox = document.getElementById('invoiceExampleBox');
+
+            const isRetail = type === 'detal';
+            const data = isRetail ? globalCalc.retailBreakdown : globalCalc.wholesaleBreakdown;
+            const taxModeIVA = document.getElementById('taxModeIVA').value;
+            const taxIVAPct = getVal('taxIVA').toFixed(1);
+            
+            modalTitle.innerText = `🔍 Desglose - Venta al ${isRetail ? 'Detal' : 'Mayor'}`;
+
+            modalTableBody.innerHTML = `
+                <tr>
+                    <td><b>Precio Publicado / Etiqueta</b></td>
+                    <td style="color: var(--accent-blue); font-size: 0.95rem;">$ ${data.pvp.toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>Base Imponible (Sin IVA)</td>
+                    <td>$ ${data.baseImponible.toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>(-) Costo Landed Físico</td>
+                    <td style="color: var(--accent-red); font-weight:700;">-$ ${globalCalc.baseUnitLandedCost.toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>(-) Ads (CAC) + Empaque</td>
+                    <td style="color: var(--accent-red); font-weight:700;">-$ ${(globalCalc.adsUnitCost + globalCalc.packUnitCost).toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>(-) Débito IVA Fiscal (${taxIVAPct}%)</td>
+                    <td style="color: var(--accent-red); font-weight:700;">-$ ${data.ivaVal.toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>(-) Comisión POS (${getVal('posPct').toFixed(1)}%)</td>
+                    <td style="color: var(--accent-red); font-weight:700;">-$ ${data.posVal.toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>(-) Patente Municipal (${getVal('taxPatente').toFixed(1)}%)</td>
+                    <td style="color: var(--accent-red); font-weight:700;">-$ ${data.patenteVal.toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>(-) IGTF Divisas (${getVal('taxIGTF').toFixed(1)}%)</td>
+                    <td style="color: var(--accent-red); font-weight:700;">-$ ${data.igtfVal.toFixed(2)}</td>
+                </tr>
+                <tr>
+                    <td>(-) Est. ISLR (${getVal('taxISLR').toFixed(1)}%)</td>
+                    <td style="color: var(--accent-red); font-weight:700;">-$ ${data.islrVal.toFixed(2)}</td>
+                </tr>
+                <tr style="background: rgba(16, 185, 129, 0.12);">
+                    <td style="color: var(--accent-green); font-weight:800;">(=) NETO SI PAGA EN DIVISAS</td>
+                    <td style="color: var(--accent-green); font-weight:800; font-size: 0.95rem;">$ ${data.netUnitProfitDivisas.toFixed(2)}</td>
+                </tr>
+                <tr style="background: rgba(6, 182, 212, 0.12);">
+                    <td style="color: var(--accent-cyan); font-weight:800;">(=) NETO SI PAGA EN BS</td>
+                    <td style="color: var(--accent-cyan); font-weight:800; font-size: 0.95rem;">$ ${data.netUnitProfitBs.toFixed(2)}</td>
+                </tr>
+            `;
+
+            if (taxModeIVA === 'included') {
+                invoiceExampleBox.innerHTML = `
+                    <div style="font-weight: 700; color: var(--accent-blue); margin-bottom: 4px;">🧾 FACTURA SENIAT (PVP Incluye IVA)</div>
+                    <div>Desglose del precio de $${data.pvp.toFixed(2)} (/1.16):</div>
+                    <div class="receipt-code">
+                        * Base Imponible: $${data.baseImponible.toFixed(2)}<br>
+                        * IVA (${taxIVAPct}%): $${data.ivaVal.toFixed(2)}<br>
+                        ---------------------------<br>
+                        * TOTAL A COBRAR: $${data.pvp.toFixed(2)}
+                    </div>
+                `;
+            } else {
+                invoiceExampleBox.innerHTML = `
+                    <div style="font-weight: 700; color: var(--accent-blue); margin-bottom: 4px;">🧾 FACTURA SENIAT (PVP Base)</div>
+                    <div>Precio como Subtotal + ${taxIVAPct}% de IVA:</div>
+                    <div class="receipt-code">
+                        * Base Imponible: $${data.baseImponible.toFixed(2)}<br>
+                        * IVA (${taxIVAPct}%): $${data.ivaVal.toFixed(2)}<br>
+                        ---------------------------<br>
+                        * TOTAL A COBRAR: $${data.totalFactura.toFixed(2)}
+                    </div>
+                `;
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').style.display = 'none';
+        }
+
+        function exportCSV() {
+            const rows = [
+                ["Producto", globalCalc.productName],
+                ["Cantidad Lote", globalCalc.qty],
+                ["Costo Landed Unitario Real", globalCalc.totalUnitLandedCost.toFixed(2)],
+                ["PVP Detal Sugerido", globalCalc.retailBreakdown.pvp.toFixed(2)],
+                ["Utilidad Neta Detal (Divisas)", globalCalc.retailBreakdown.netUnitProfitDivisas.toFixed(2)],
+                ["PVP Mayor Sugerido", globalCalc.wholesaleBreakdown.pvp.toFixed(2)],
+                ["Utilidad Neta Mayor (Divisas)", globalCalc.wholesaleBreakdown.netUnitProfitDivisas.toFixed(2)]
+            ];
+
+            let csvContent = "data:text/csv;charset=utf-8," + rows.map(e => e.join(",")).join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Reporte_Precios_${globalCalc.productName}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailModal');
+            if (event.target === modal) { closeModal(); }
+        }
+
+        window.onload = function() {
+            initTheme();
+            attachInputHandlers();
+            calculate();
+        };
+    </script>
+
+</body>
+</html>
